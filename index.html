@@ -30,21 +30,23 @@
     <div data-template-id="brand-badge" class="canva-tag hidden md:block px-3 py-1 rounded text-xs font-semibold uppercase tracking-widest"></div>
    </div>
   </header>
-  <main class="max-w-7xl mx-auto px-6 md:px-10 py-8"><!-- Filters -->
-   <div class="flex flex-wrap gap-2 mb-7"><button class="filter-pill active px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="all">Todos</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="abril">Abril</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="maio">Maio</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="junho">Junho</button>
+  <main class="max-w-7xl mx-auto px-6 md:px-10 py-8">
+   <!-- Filters -->
+   <div class="flex flex-wrap gap-2 mb-7">
+    <button class="filter-pill active px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="all">Todos</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="abril">Abril</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="maio">Maio</button> <button class="filter-pill px-4 py-1.5 rounded text-sm font-semibold border border-slate-300" data-filter="junho">Junho</button>
    </div><!-- KPI Cards -->
    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
     <div data-template-id="card-total" class="canva-card kpi-card kpi-card--total rounded-lg p-5 shadow-sm">
      <p data-template-id="card-total-label" class="canva-text text-xs font-semibold uppercase tracking-wider"></p>
-     <p id="total-count" class="text-3xl font-bold mt-2" style="color:#1e3a5f">0</p>
+     <p data-template-id="total-count" class="text-3xl font-bold mt-2" style="color:#1e3a5f">0</p>
     </div>
     <div data-template-id="card-low" class="canva-card kpi-card kpi-card--low rounded-lg p-5 shadow-sm">
      <p data-template-id="card-low-label" class="canva-text text-xs font-semibold uppercase tracking-wider"></p>
-     <p id="low-count" class="text-3xl font-bold mt-2" style="color:#059669">0</p>
+     <p data-template-id="low-count" class="text-3xl font-bold mt-2" style="color:#059669">0</p>
     </div>
     <div data-template-id="card-high" class="canva-card kpi-card kpi-card--high rounded-lg p-5 shadow-sm">
      <p data-template-id="card-high-label" class="canva-text text-xs font-semibold uppercase tracking-wider"></p>
-     <p id="high-count" class="text-3xl font-bold mt-2" style="color:#dc2626">0</p>
+     <p data-template-id="high-count" class="text-3xl font-bold mt-2" style="color:#dc2626">0</p>
     </div>
    </div><!-- Charts Row -->
    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
@@ -176,9 +178,9 @@
             const low = filtered.filter(d => d.risk === 'low').length;
             const high = filtered.filter(d => d.risk === 'high').length;
 
-            document.getElementById('total-count').textContent = total;
-            document.getElementById('low-count').textContent = low;
-            document.getElementById('high-count').textContent = high;
+            document.querySelector('[data-template-id="total-count"]').textContent = total;
+            document.querySelector('[data-template-id="low-count"]').textContent = low;
+            document.querySelector('[data-template-id="high-count"]').textContent = high;
 
             const symptomCounts = Array(20).fill(0);
             filtered.forEach(d => d.symptoms.forEach((v, i) => symptomCounts[i] += v));
@@ -236,5 +238,5 @@
         updateDashboard();
     })();
     </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a105233f72171f6b',t:'MTc4MjIzNDk1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1053a2bb492f4bb',t:'MTc4MjIzNTg5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
